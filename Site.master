@@ -1,0 +1,169 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeFile="Site.Master.vb" Inherits="Site" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head runat="server">
+    <title></title>
+    <link href="~/Styles/Style.css" rel="stylesheet" type="text/css" />
+    <script src="Scripts/jquery-1.4.1.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            //bd_resize();
+            $("#bd").mousemove(function (e) {
+                $('#status').html(e.pageX + ', ' + e.pageY);
+            });
+        });
+        function getRealTop(element) {
+            var position = element.offsetTop;
+            var parent = element.offsetParent;
+            while (parent != null) {
+                position += parent.offsetTop;
+                parent = parent.offsetParent
+            }
+            return position;
+        }
+        function getRealLeft(element) {
+            var position = element.offsetLeft;
+            var parent = element.offsetParent;
+            while (parent != null) {
+                position += parent.offsetLeft;
+                parent = parent.offsetParent
+            }
+            return position;
+        }
+
+        function bd_resize() {
+//            $("#bd").css("width", $(window).width() + "px");
+//            $("#bd").css("height", $(window).height() - 60 + "px");
+//            divPopup_hide();
+        }
+        function divPopup_show(elm, width, height) {
+            $("#footer #fmenu a").removeClass("sel");
+            $(elm).addClass("sel");
+            var elmLeft = getRealLeft(elm);
+            var elmTop = getRealTop(elm);
+            $("#divPopup").css("top", 'auto');
+            $("#divPopup").css("bottom", 60);
+            $("#divPopup").css("left", elmLeft);
+            $("#divPopup").css("width", width);
+            $("#divPopup").css("height", height);
+            $("#divPopup").fadeIn();
+            //.html($(elm).attr("dataID"));
+            $.getJSON("ajax/ListSubCategoryByID.aspx?ID=" + $(elm).attr("dataID"), { format: "json" },
+                function (data) {
+                    var items = [];
+                    $("#divSubCategory").children().remove().end();
+                    $.each(data, function (key, val) {
+                        $('#divSubCategory').append($("<a></a>").attr("href", "#").attr("onclick", "alert(this.href);").text(val.Name));                        
+                    });
+
+
+                });
+        }
+        function divPopup_hide() {
+            $("#footer #fmenu a").removeClass("sel");
+            $("#divPopup").fadeOut();
+        }
+        function ShowInput(source, elmName) {
+            $(".ContactBy input").css("display", "none");
+            $("#" + elmName).css("display", "");
+            $(".ContactBy td").removeClass("sel");
+            $(source).addClass("sel");
+        }
+        function ClearInput(source, elmName) {
+            $("#AdForm input[type=text]").val("");
+            $("#AdForm textarea").val("");
+        }
+        function CloseInputForm() {
+            $("#divAdd").slideUp();
+        }
+        function ShowInputForm(source, CategoryID, CategoryText) {
+    
+            var top = getRealTop(source);
+            var left = getRealLeft(source);
+
+            $("#divAdd").css("top", top-3);
+            $("#divAdd").css("left", left-137);
+
+            $("#divAdd").slideDown();
+        }
+        function txtAd_onChange(source) {
+            alert(source.val());
+            $("#divAdd .charRem").html("(" + 250 - source.val().length + ")")
+        };
+
+    </script>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body onresize="bd_resize();">
+    <form runat="server">
+    <div id="divAdd" class="divAdd" style="display:none;">
+        <div id="Adh1" class="Adh1">
+            Personal</div>
+        <div id="AdForm">
+            <div class="Adh2">
+                Enter Ad Text: <span class="charRem">(250)</span></div>
+            <textarea id="txtad" name="txtad" class="ad" rows="9" cols="21" onchange="txtAd_onChange(this);"></textarea>
+            <table cellspacing="0" cellpadding="0" class="ContactBy">
+                <tr>
+                    <td class="phone sel" onclick="ShowInput(this,'txtph1');">
+                        Phone
+                    </td>
+                    <td class="email" onclick="ShowInput(this, 'txtemail1');">
+                        Email
+                    </td>
+                    <td class="link" onclick="ShowInput(this, 'txtlink');">
+                        Link
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="height: 30px;">
+                        <input id="txtph1" name="txtph1" type="text" class="phone" />
+                        <input id="txtemail1" name="txtemail1" type="text" class="email" style="display: none;"/>
+                        <input id="txtlink" name="txtlink" type="text" class="link" style="display: none;" />
+                    </td>
+                </tr>
+            </table>
+            <div style="text-align: center;">
+                <input id="btnAd" name="btnad" type="button" value="Add" class="btn" />
+                <input id="btnCl" name="btncl" type="button" value="Clear" class="btn" onclick="ClearInput();" />
+                <input id="btnCn" name="btncn" type="button" value="Cancel" class="btn" onclick="CloseInputForm();" />
+            </div>            
+        </div>
+        <div id="AdMsg" class="AdMsg"></div>
+    </div>
+    <div id="bd" class="bd">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </div>
+    <div id="footer" class="footer">
+        <div id="fsubmenu" class="fsubmenu">
+        </div>
+        <div id="fmenu" class="fmenu">
+            <asp:Repeater ID="rptMenu" runat="server">
+                <ItemTemplate>
+                    <a id="lnk" dataid='<%#Container.DataItem("ID") %>' onclick="divPopup_show(this,'250px','350px');"
+                        href='#'>
+                        <%#Container.DataItem("Name") %></a>
+                </ItemTemplate>
+            </asp:Repeater>
+        </div>
+        <a href="#" class="logo"></a><span id="status"></span>
+    </div>
+    <div id="divPopup" class="divPopup">
+        <div style="text-align: right;">
+            <a href="#close" onclick="divPopup_hide();" class="close">close</a></div>
+        <div id="divPopupContent" class="divPopupContent">
+            <h1 class="tags">
+                category tags</h1>
+            <div id="divSubCategory" class="divSubCategory">
+            </div>
+        </div>
+    </div>
+
+
+
+
+    </form>
+</body>
+</html>

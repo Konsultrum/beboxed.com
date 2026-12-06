@@ -1,0 +1,56 @@
+﻿html,body,form {padding:0px;margin:0px;font-size:12px;font-family:Arial;
+SCROLLBAR-ARROW-COLOR: #666666; 
+SCROLLBAR-FACE-COLOR: #666666; 
+SCROLLBAR-DARKSHADOW-COLOR: #333333; 
+SCROLLBAR-BASE-COLOR: #333333; 
+SCROLLBAR-HIGHLIGHT-COLOR: #333333; 
+SCROLLBAR-SHADOW-COLOR: #333333; 
+SCROLLBAR-TRACK-COLOR: #333333; 
+SCROLLBAR-3DLIGHT-COLOR: #333333; 
+scrollbar-border-color: #333333;
+}
+
+.footer {position:fixed;width:100%;height:60px;top:0px;background:#cc0000;clear:both;}
+.footer .fmenu a {display:block;padding:5px;float:left;text-decoration:none;margin:0px 2px 0px 2px;font-size:12px;color:#ffffff;}
+.footer .fmenu a:hover {background:#666666; color:#ffffff;}
+.footer .fmenu a.sel {background:#666666; color:#ffffff;}
+.footer a.logo{background:#333333 url(../images/logo.png) no-repeat; display:block; width:150px; height:90%;float:right;margin:0px;padding:0px;}
+.footer .fsubmenu{background:#666666;height:1px;padding:2px;}
+.footer .fsubmenu td a{font-size:10px;color:#ffffff;text-decoration:none;padding-right:5px; }
+.footer .fsubmenu td a:hover{text-decoration:underline;}
+.bd {margin-top:60px;z-index:1;}
+.ads .col{width:164px;vertical-align:top;}
+.ads p{width:150px; padding:10px 4px 10px 4px; margin:3px; border-bottom:dotted 1px #cccccc; text-align:justify;}
+.ads p:hover{background:#f1f1f1;}
+.ads .col h1.title{width:152px;margin:0px;padding:6px;font-size:12px;color:#ffffff;background:#cc0000;position:relative;}
+.ads .col h1.title a.p{width:24px;height:22px;background:url(../images/pmico.png) no-repeat -24px 0px;display:block;position:absolute;top:3px;right:3px;}
+.ads .col h1.title a.m{width:24px;height:22px;background:url(../images/pmico.png) no-repeat;display:block;position:absolute;top:3px;right:3px;}
+.ads .col div.lastupd{width:160px;margin:0px;padding:2px;font-size:11px;color:#f1f1f1;background:#666666;}
+
+
+
+
+.divAdd{background:#990000;color:#ffffff;padding:3px;position:absolute;height:270px;width:158px;top:3px;left:3px;z-index:1000;}
+.divAdd .Adh1{background:#cc0000;padding:4px;font-weight:bold;font-size:13px;}
+.divAdd .Adh2{background:#333333;padding:4px;}
+.divAdd table.ContactBy{border:solid 1px #cccccc;background:#333333;width:158px;margin:5px auto 5px auto;}
+.divAdd table.ContactBy td{text-align:center;}
+.divAdd table.ContactBy td.phone{border-bottom:solid 1px #cccccc;border-right:solid 1px #cccccc; cursor:pointer;background:#777777;}
+.divAdd table.ContactBy td.email{border-bottom:solid 1px #cccccc; text-align:center; cursor:pointer;background:#777777;}
+.divAdd table.ContactBy td.link{border-bottom:solid 1px #cccccc;border-left:solid 1px #cccccc; text-align:center; cursor:pointer;background:#777777;}
+.divAdd table.ContactBy td.sel{border-bottom:none;background:#333333;}
+.divAdd table.ContactBy td input{width:114px;padding:2px 2px 2px 30px;border:solid 1px #cccccc;}
+.divAdd table.ContactBy td input.phone{background:#ffffff url(../images/contact.png) no-repeat 0px -48px;}
+.divAdd table.ContactBy td input.email{background:#ffffff url(../images/contact.png) no-repeat 0px -1px;}
+.divAdd table.ContactBy td input.link{background:#ffffff url(../images/contact.png) no-repeat 0px -25px;}
+
+.divAdd span.charRem {font-size:10px;}
+.divAdd textarea.ad {font-family: Arial;font-size: 12px;resize:none;overflow:hidden;white-space:pre-wrap;word-wrap: break-word;width: 152px;height: 130px;}
+.divAdd input.btn{width:50px;padding:2px;}
+
+.divPopup {width:300px;height:300px;position:absolute;background:#666666;top:0px;left:0px;color:#ffffff;padding:3px;display:none;}
+.divPopup .divPopupContent .divSubCategory a{color:#ffffff; text-decoration:none; font-size:10px;display:block;padding:1px;}
+.divPopup .divPopupContent .divSubCategory a:hover{ text-decoration:underline;font-size:10px;color:#FFFF00;}
+.divPopup .divPopupContent h1.tags{font-size:14px;font-weight:normal;margin:0px;padding:5px;line-height:20px;letter-spacing:1px; color:#000000;}
+a.close {color:#ffffff;text-decoration:none;font-size:10px;}
+a.close:hover {text-decoration:underline;}
